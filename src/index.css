@@ -1,0 +1,121 @@
+/* ── Import Inter depuis Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Variables CSS globales ── */
+:root {
+  --color-primary:    #534AB7;
+  --color-accent:     #E87722;
+  --color-success:    #0F6E56;
+  --color-danger:     #A32D2D;
+  --color-surface:    #F4F6FA;
+  --color-border:     #E2E5EE;
+  --color-text:       #1F2937;
+  --color-text-muted: #6B7280;
+}
+
+/* ── Scroll doux global ── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Reset de base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: #F4F6FA;
+  color: #1F2937;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Scrollbar personnalisée ── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F4F6FA;
+}
+::-webkit-scrollbar-thumb {
+  background: #AFA9EC;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #534AB7;
+}
+
+/* ── Classes utilitaires Tailwind personnalisées ── */
+@layer components {
+
+  /* Bouton primaire */
+  .btn-primary {
+    @apply bg-primary text-white px-4 py-2 rounded-lg
+           font-medium text-sm transition-colors duration-200
+           hover:bg-primary-700 active:bg-primary-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Bouton accent */
+  .btn-accent {
+    @apply bg-accent text-white px-4 py-2 rounded-lg
+           font-medium text-sm transition-colors duration-200
+           hover:bg-accent-700 active:bg-accent-900
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Bouton outline */
+  .btn-outline {
+    @apply border border-primary text-primary px-4 py-2 rounded-lg
+           font-medium text-sm transition-colors duration-200
+           hover:bg-primary-50 active:bg-primary-100
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Bouton danger */
+  .btn-danger {
+    @apply bg-danger text-white px-4 py-2 rounded-lg
+           font-medium text-sm transition-colors duration-200
+           hover:bg-danger-700
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Input de formulaire */
+  .form-input {
+    @apply w-full px-3 py-2 text-sm border border-border rounded-lg
+           bg-white text-gray-900 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-primary-200
+           focus:border-primary transition-colors duration-200;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-lg border border-border p-4 shadow-card;
+  }
+
+  /* Badge statuts */
+  .badge-success {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-success-50 text-success-700;
+  }
+  .badge-warning {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-warning-50 text-accent-700;
+  }
+  .badge-danger {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-danger-50 text-danger-700;
+  }
+  .badge-primary {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full
+           text-xs font-medium bg-primary-50 text-primary-800;
+  }
+}
